@@ -1,0 +1,7 @@
+# このファイルを yt_urls.txt という名前でコピーし、1行に1本ずつ書いてください。
+# 空行と、# で始まる行は無視されます。同じ動画は1回だけ処理されます。
+#
+# 記述例 (XXXXXXXXXXX の部分が11文字の video_id。使うときは行頭の # を外す)
+# https://www.youtube.com/watch?v=XXXXXXXXXXX
+# https://youtu.be/XXXXXXXXXXX
+# XXXXXXXXXXX

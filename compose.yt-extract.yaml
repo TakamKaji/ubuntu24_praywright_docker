@@ -1,0 +1,15 @@
+# 実行: docker compose -f compose.yt-extract.yaml run --rm yt-extractor
+#
+# 既存の compose.yaml と同じフォルダにあるため、プロジェクト名を明示して分離する。
+# (省略するとフォルダ名が共通のプロジェクト名になり、down が既存GUI環境のネットワークに触れてしまう)
+name: yt-extract
+
+services:
+  yt-extractor:
+    build:
+      context: .
+      dockerfile: Dockerfile.yt-extract
+    # Ctrl+C や停止指示をスクリプトへ確実に伝える
+    init: true
+    volumes:
+      - .:/app
