@@ -11,5 +11,14 @@ services:
       dockerfile: Dockerfile.yt-extract
     # Ctrl+C や停止指示をスクリプトへ確実に伝える
     init: true
+    # ホスト側で設定されている場合だけコンテナへ渡す (値なしの項目は、未設定なら無視される)
+    # YT_COOKIES_FILE はコンテナ内のパスで指定する (例: cookies.txt または /app/cookies.txt)
+    environment:
+      - YT_SLEEP_MIN
+      - YT_SLEEP_MAX
+      - YT_MAX_CONSECUTIVE_BLOCKS
+      - YT_COOKIES_FILE
+    # cookies.txt もこのマウント経由で読む。ファイル単体でマウントすると、
+    # ホスト側にない場合に Docker が同名の空フォルダを作ってしまうため、追加しないこと
     volumes:
       - .:/app

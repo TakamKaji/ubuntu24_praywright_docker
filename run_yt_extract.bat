@@ -15,6 +15,14 @@ if not exist "yt_urls.txt" (
     exit /b 1
 )
 
+rem // cookies.txt は同じフォルダにあれば自動で使われる (フォルダ共有で読み込むため設定は不要)
+if exist "cookies.txt" (
+    echo   cookies.txt を検出しました。yt-dlp を優先して取得します。
+) else (
+    echo   cookies.txt はありません。cookieなしで取得します。
+)
+echo.
+
 rem // ステップ1: 専用イメージをビルド
 echo === ステップ1/2: 専用イメージを準備しています... ===
 docker compose -f compose.yt-extract.yaml build
@@ -36,6 +44,10 @@ echo.
 echo ----------------------------------------------------
 if "%YT_RESULT%"=="0" (
     echo   処理が終了しました。
+) else if "%YT_RESULT%"=="2" (
+    echo   X YouTubeのアクセス制限が続いたため、安全に停止しました。取得済みの結果は保存されています。
+    echo     時間を置くか、cookies.txt をこのフォルダに置いてから、もう一度実行してください。
+    echo     続きから再開します。
 ) else (
     echo   X 途中で停止しました。上のメッセージを確認し、もう一度実行すると続きから再開します。
 )
